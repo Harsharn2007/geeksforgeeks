@@ -1,0 +1,36 @@
+class Solution {
+    public char posInfinite(String s, int pos) {
+        long len = s.length();
+
+        java.util.ArrayList<Long> lengths = new java.util.ArrayList<>();
+        java.util.ArrayList<Long> steps = new java.util.ArrayList<>();
+
+        long step = 1;
+
+        while (len < pos) {
+            lengths.add(len);
+            steps.add(step);
+
+            len = 2 * len + step;
+            step++;
+        }
+
+        long p = pos;
+
+        for (int i = lengths.size() - 1; i >= 0; i--) {
+            long oldLen = lengths.get(i);
+            long extra = steps.get(i);
+
+            if (p <= oldLen) {
+                continue;
+            } else if (p <= oldLen + extra) {
+                return '$';
+            } else {
+                long newLen = 2 * oldLen + extra;
+                p = newLen - p + 1;
+            }
+        }
+
+        return s.charAt((int) p - 1);
+    }
+}
