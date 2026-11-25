@@ -1,0 +1,110 @@
+ 
+import java.util.*;
+
+class Solution {
+
+    static final long MOD = 1000000007L;
+
+    // Minimum normal time to reach position x
+    long getTime(long x, long a, long b) {
+        long cycle = a - b;
+
+        long k = 0;
+
+        if (x > a) {
+            k = (x - a + cycle - 1) / cycle;
+        }
+
+        return x + 2 * b * k;
+    }
+
+    // Sum of floor(i / c), for i = 0 to n
+    long prefixFloor(long n, long c) {
+        if (n < 0) return 0;
+
+        long q = n / c;
+        long rem = n % c;
+
+        return c * q * (q - 1) / 2
+                + q * (rem + 1);
+    }
+
+    // Sum of normal travel times from L to R
+    long sumTime(long L, long R, long a, long b) {
+
+        if (L > R) return 0;
+
+        long count = R - L + 1;
+
+        long sum = (L + R) * count / 2;
+
+        long A = Math.max(L, a + 1);
+
+        if (A <= R) {
+
+            long c = a - b;
+
+            long n1 = R - a - 1;
+            long n0 = A - a - 1;
+
+            long sumK =
+                    prefixFloor(n1, c)
+                    - prefixFloor(n0 - 1, c)
+                    + (R - A + 1);
+
+            sum += 2 * b * sumK;
+        }
+
+        return sum;
+    }
+
+    public int minTime(int a, int b, int d, int l, int r) {
+
+        long normal = getTime(d, a, b);
+
+        long L = (long) d - r;
+        long R = (long) d - l;
+
+        // Find the largest x where 1 + T(x) <= T(d)
+        long low = L;
+        long high = R;
+        long cutoff = L - 1;
+
+        while (low <= high) {
+
+            long mid = low + (high - low) / 2;
+
+            if (1 + getTime(mid, a, b) <= normal) {
+                cutoff = mid;
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        // Jump is useful for [L, cutoff]
+        long jumpEnd = Math.min(R, cutoff);
+
+        long ans = 0;
+
+        if (L <= jumpEnd) {
+
+            long count = jumpEnd - L + 1;
+
+            ans += sumTime(L, jumpEnd, a, b);
+            ans += count;
+        }
+
+        // Normal movement is better for remaining positions
+        long normalStart = Math.max(L, cutoff + 1);
+
+        if (normalStart <= R) {
+
+            long count = R - normalStart + 1;
+
+            ans += count * normal;
+        }
+
+        return (int) (ans % MOD);
+    }
+}
