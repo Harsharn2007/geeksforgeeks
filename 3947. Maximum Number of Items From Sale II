@@ -1,0 +1,62 @@
+
+import java.util.*;
+
+class Solution {
+    public int maximumSaleItems(int[][] items, int budget) {
+
+        int n = items.length;
+
+        int[] freq = new int[n + 1];
+
+        int minPrice = Integer.MAX_VALUE;
+
+        // Count item factors and find minimum price
+        for (int[] item : items) {
+            freq[item[0]]++;
+            minPrice = Math.min(minPrice, item[1]);
+        }
+
+        // Count possible free-item opportunities
+        int[] count = new int[n + 1];
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = i; j <= n; j += i) {
+                count[i] += freq[j];
+            }
+        }
+
+        // Sort items by price
+        Arrays.sort(items, (a, b) ->
+            Integer.compare(a[1], b[1])
+        );
+
+        long remaining = budget;
+        long answer = 0;
+
+        // Buy items that generate free copies
+        for (int[] item : items) {
+
+            int factor = item[0];
+            long price = item[1];
+
+            // Exclude the item itself
+            long opportunities = count[factor] - 1;
+
+            // Not beneficial compared with two cheapest purchases
+            if (price >= 2L * minPrice) {
+                break;
+            }
+
+            // Maximum affordable purchases
+            long buy = Math.min(opportunities, remaining / price);
+
+            answer += buy * 2;
+            remaining -= buy * price;
+        }
+
+        // Spend remaining budget on cheapest items
+        answer += remaining / minPrice;
+
+        return (int) answer;
+    }
+}
