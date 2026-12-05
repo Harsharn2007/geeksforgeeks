@@ -1,0 +1,80 @@
+
+import java.util.*;
+
+class Solution {
+    public int countSCC(ArrayList<ArrayList<Integer>> adj) {
+        int V = adj.size();
+
+        boolean[] visited = new boolean[V];
+        ArrayList<Integer> order = new ArrayList<>();
+
+        // Step 1: First DFS (finishing order)
+        for (int i = 0; i < V; i++) {
+            if (!visited[i]) {
+                Stack<int[]> st = new Stack<>();
+                visited[i] = true;
+                st.push(new int[]{i, 0});
+
+                while (!st.isEmpty()) {
+                    int[] top = st.peek();
+                    int node = top[0];
+
+                    if (top[1] < adj.get(node).size()) {
+                        int next = adj.get(node).get(top[1]);
+                        top[1]++;
+
+                        if (!visited[next]) {
+                            visited[next] = true;
+                            st.push(new int[]{next, 0});
+                        }
+                    } else {
+                        order.add(node);
+                        st.pop();
+                    }
+                }
+            }
+        }
+
+        // Step 2: Reverse the graph
+        ArrayList<ArrayList<Integer>> rev = new ArrayList<>();
+
+        for (int i = 0; i < V; i++) {
+            rev.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < V; i++) {
+            for (int j : adj.get(i)) {
+                rev.get(j).add(i);
+            }
+        }
+
+        // Step 3: Second DFS
+        Arrays.fill(visited, false);
+        int count = 0;
+
+        for (int i = order.size() - 1; i >= 0; i--) {
+            int node = order.get(i);
+
+            if (!visited[node]) {
+                count++;
+
+                Stack<Integer> st = new Stack<>();
+                st.push(node);
+                visited[node] = true;
+
+                while (!st.isEmpty()) {
+                    int curr = st.pop();
+
+                    for (int next : rev.get(curr)) {
+                        if (!visited[next]) {
+                            visited[next] = true;
+                            st.push(next);
+                        }
+                    }
+                }
+            }
+        }
+
+        return count;
+    }
+}
