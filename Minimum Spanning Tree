@@ -1,0 +1,44 @@
+
+class Solution {
+  public:
+    int primMST(vector<vector<vector<int>>>& adj) {
+        int V = adj.size();
+
+        vector<bool> visited(V, false);
+
+        // Min heap: {weight, node}
+        priority_queue<
+            pair<int, int>,
+            vector<pair<int, int>>,
+            greater<pair<int, int>>
+        > pq;
+
+        pq.push({0, 0});
+
+        int totalWeight = 0;
+
+        while (!pq.empty()) {
+            int weight = pq.top().first;
+            int node = pq.top().second;
+            pq.pop();
+
+            if (visited[node]) {
+                continue;
+            }
+
+            visited[node] = true;
+            totalWeight += weight;
+
+            for (auto& edge : adj[node]) {
+                int nextNode = edge[0];
+                int edgeWeight = edge[1];
+
+                if (!visited[nextNode]) {
+                    pq.push({edgeWeight, nextNode});
+                }
+            }
+        }
+
+        return totalWeight;
+    }
+};
