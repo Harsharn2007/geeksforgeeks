@@ -1,0 +1,57 @@
+
+class Solution {
+    public int longestCycle(ArrayList<ArrayList<Integer>> adj) {
+
+        int V = adj.size();
+
+        boolean[] visited = new boolean[V];
+        int[] pathPosition = new int[V];
+
+        java.util.Arrays.fill(pathPosition, -1);
+
+        int maxCycle = -1;
+
+        for (int start = 0; start < V; start++) {
+
+            if (visited[start]) {
+                continue;
+            }
+
+            int current = start;
+            int step = 0;
+
+            while (current != -1 && !visited[current]) {
+
+                visited[current] = true;
+                pathPosition[current] = step++;
+
+                if (adj.get(current).isEmpty()) {
+                    current = -1;
+                } else {
+                    current = adj.get(current).get(0);
+                }
+            }
+
+            if (current != -1 && pathPosition[current] != -1) {
+                int cycleLength = step - pathPosition[current];
+                maxCycle = Math.max(maxCycle, cycleLength);
+            }
+
+            current = start;
+
+            while (current != -1 && pathPosition[current] != -1) {
+
+                int next = -1;
+
+                if (!adj.get(current).isEmpty()) {
+                    next = adj.get(current).get(0);
+                }
+
+                pathPosition[current] = -1;
+                current = next;
+            }
+        }
+
+        return maxCycle;
+    }
+}
