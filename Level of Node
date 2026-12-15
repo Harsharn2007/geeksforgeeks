@@ -1,0 +1,33 @@
+
+class Solution {
+    int nodeLevel(ArrayList<ArrayList<Integer>> adj, int x) {
+
+        int V = adj.size();
+
+        boolean[] visited = new boolean[V];
+        Queue<Integer> queue = new LinkedList<>();
+
+        int[] level = new int[V];
+
+        visited[0] = true;
+        queue.add(0);
+
+        while (!queue.isEmpty()) {
+            int node = queue.poll();
+
+            if (node == x) {
+                return level[node];
+            }
+
+            for (int neighbor : adj.get(node)) {
+                if (!visited[neighbor]) {
+                    visited[neighbor] = true;
+                    level[neighbor] = level[node] + 1;
+                    queue.add(neighbor);
+                }
+            }
+        }
+
+        return -1;
+    }
+}
