@@ -1,0 +1,18 @@
+
+class Solution {
+    public ArrayList<Integer> largestPermutation(int[] arr) {
+        Deque<Integer> deque = new ArrayDeque<>();
+        int max = Integer.MIN_VALUE;
+
+        for (int x : arr) {
+            if (x >= max) {
+                deque.addFirst(x);
+                max = x;
+            } else {
+                deque.addLast(x);
+            }
+        }
+
+        return new ArrayList<>(deque);
+    }
+}
