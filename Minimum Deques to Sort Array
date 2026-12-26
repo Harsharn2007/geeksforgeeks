@@ -1,0 +1,31 @@
+
+import java.util.*;
+
+class Solution {
+    public int minDeques(int[] arr) {
+        int n = arr.length;
+
+        if (n <= 1) return n;
+
+        // Store original indices
+        Integer[] idx = new Integer[n];
+
+        for (int i = 0; i < n; i++) {
+            idx[i] = i;
+        }
+
+        // Sort indices according to array values
+        Arrays.sort(idx, (a, b) -> Integer.compare(arr[a], arr[b]));
+
+        // Count local peaks in the position array
+        int peaks = 0;
+
+        for (int i = 1; i < n - 1; i++) {
+            if (idx[i] > idx[i - 1] && idx[i] > idx[i + 1]) {
+                peaks++;
+            }
+        }
+
+        return peaks + 1;
+    }
+}
