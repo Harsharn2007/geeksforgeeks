@@ -1,0 +1,37 @@
+
+import java.util.*;
+
+class Solution {
+    static int[] bitonicArray(int n, int l, int r) {
+
+        // Check if construction is possible
+        if (n > 2L * (r - l) + 1) {
+            return new int[]{-1};
+        }
+
+        Deque<Integer> dq = new ArrayDeque<>();
+
+        // Start with r - 1
+        dq.addLast(r - 1);
+
+        // Build the decreasing part
+        for (int i = r; i >= l && dq.size() < n; i--) {
+            dq.addLast(i);
+        }
+
+        // Build the increasing part
+        for (int i = r - 2; i >= l && dq.size() < n; i--) {
+            dq.addFirst(i);
+        }
+
+        // Convert deque to array
+        int[] result = new int[n];
+        int index = 0;
+
+        for (int x : dq) {
+            result[index++] = x;
+        }
+
+        return result;
+    }
+}
