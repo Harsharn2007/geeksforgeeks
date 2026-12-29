@@ -1,0 +1,22 @@
+
+import java.util.*;
+
+class Solution {
+    public int minSubsets(int[] arr) {
+
+        HashMap<Integer, Integer> map = new HashMap<>();
+
+        int ans = 0;
+
+        for (int num : arr) {
+
+            int freq = map.getOrDefault(num, 0) + 1;
+
+            map.put(num, freq);
+
+            ans = Math.max(ans, freq);
+        }
+
+        return ans;
+    }
+}
