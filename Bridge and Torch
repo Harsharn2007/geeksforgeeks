@@ -1,0 +1,40 @@
+
+import java.util.*;
+
+class Solution {
+    public int minTime(int[] times) {
+
+        Arrays.sort(times);
+
+        int n = times.length;
+        int total = 0;
+
+        while (n > 3) {
+
+            int a = times[0];
+            int b = times[1];
+            int c = times[n - 2];
+            int d = times[n - 1];
+
+            int strategy1 = 2 * b + a + d;
+            int strategy2 = 2 * a + c + d;
+
+            total += Math.min(strategy1, strategy2);
+
+            n -= 2;
+        }
+
+        // Handle remaining people
+        if (n == 3) {
+            total += times[0] + times[1] + times[2];
+        }
+        else if (n == 2) {
+            total += times[1];
+        }
+        else if (n == 1) {
+            total += times[0];
+        }
+
+        return total;
+    }
+}
