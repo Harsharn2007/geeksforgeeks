@@ -1,0 +1,68 @@
+class Solution {
+public:
+    vector<int> rotation(int n) {
+
+        vector<int> bit(n + 1, 0);
+        vector<int> ans(n);
+
+        // Initialize Fenwick Tree
+        for (int i = 1; i <= n; i++) {
+            bit[i] = i & -i;
+        }
+
+        // Find kth available position
+        auto kth = [&](int k) {
+            int pos = 0;
+
+            int pw = 1;
+            while (pw * 2 <= n)
+                pw *= 2;
+
+            for (; pw > 0; pw /= 2) {
+                int next = pos + pw;
+
+                if (next <= n && bit[next] < k) {
+                    pos = next;
+                    k -= bit[next];
+                }
+            }
+
+            return pos + 1;
+        };
+
+        // Remove a position from Fenwick Tree
+        auto update = [&](int idx) {
+            while (idx <= n) {
+                bit[idx]--;
+                idx += idx & -idx;
+            }
+        };
+
+        // Number of available positions
+        int remaining = n;
+
+        // Current position in circular deck (0-based)
+        int pos = 0;
+
+        for (int card = 1; card <= n; card++) {
+
+            // Move card-1 positions forward
+            pos = (pos + card) % remaining;
+
+            // Find actual empty position
+            int idx = kth(pos + 1);
+
+            ans[idx - 1] = card;
+
+            // Remove this position
+            update(idx);
+
+            remaining--;
+
+            if (remaining > 0)
+                pos %= remaining;
+        }
+
+        return ans;
+    }
+};
