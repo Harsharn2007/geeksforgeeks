@@ -1,0 +1,23 @@
+class Solution {
+  public:
+    long long countSubarrays(vector<int>& arr, int x) {
+        long long count = 0;
+        long long len = 0;
+
+        for (int num : arr) {
+            if (num <= x) {
+                len++;
+            } else {
+                len = 0;
+            }
+
+            count += len;
+        }
+
+        return count;
+    }
+
+    long long countSubarrays(vector<int>& arr, int l, int r) {
+        return countSubarrays(arr, r) - countSubarrays(arr, l - 1);
+    }
+};
